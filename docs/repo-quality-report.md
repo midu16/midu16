@@ -12,7 +12,7 @@ Generated for `midu16` on 2026-12-24.
 
 ## Metadata gaps on original repos
 
-- Missing license: 59
+- Missing license: 58
 - Missing topics: 94
 - Missing description: 32
 
@@ -50,7 +50,6 @@ Generated for `midu16` on 2026-12-24.
 | api | description, license, topics |
 | RaspberryPiv3 | description, license, topics |
 | midu16.github.io | description, license |
-| midu16 | license, topics |
 | sno.frntdeu1.pop.starlinkisp.net | license, topics |
 | spoke.frntdeu1.pop.starlinkisp.net | license, topics |
 | PCTR-107793 | license, topics |
@@ -60,6 +59,7 @@ Generated for `midu16` on 2026-12-24.
 | oc-mirror-cgu | license, topics |
 | telco-upf-gen | license, topics |
 | opm-troubleshooting | description, topics |
+| gomaxprocs-replicator | license, topics |
 
 ## Recommended actions
 

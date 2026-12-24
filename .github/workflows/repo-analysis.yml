@@ -43,7 +43,7 @@ jobs:
           --markdown-out docs/repo-quality-report.md
 
     - name: Update README metrics and workflow summary
-      run: python3 scripts/update_readme_metrics.py /tmp/repo-metrics.json README.md
+      run: python3 scripts/update_readme_metrics.py /tmp/repo-metrics.json --readme README.md
 
     - name: Commit analysis artifacts
       run: |

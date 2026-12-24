@@ -30,8 +30,9 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
       with:
-        # Super-Linter validates the whole codebase; full history is not needed.
-        fetch-depth: 1
+        # Super-Linter v9 resolves the event's before-SHA and default branch
+        # against the local git history; a shallow clone breaks startup.
+        fetch-depth: 0
         persist-credentials: false
 
     - name: Run Super-Linter

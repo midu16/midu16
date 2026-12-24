@@ -1,0 +1,5 @@
+# Pinned black configuration used by Super-Linter (PYTHON_BLACK_CONFIG_FILE).
+# line-length 88 is black's default; it is pinned here so a Super-Linter
+# upgrade cannot silently change the expected formatting.
+[tool.black]
+line-length = 88

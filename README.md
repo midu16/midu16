@@ -120,6 +120,7 @@ I'm a **Software Engineer at [Red Hat](https://www.redhat.com)**, focused on **4
 <div align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/midu16/midu16/code-quality.yml?style=for-the-badge&logo=github-actions&label=Code%20Quality" alt="Status of the code quality workflow" />
   <img src="https://img.shields.io/github/actions/workflow/status/midu16/midu16/validate-links.yml?style=for-the-badge&logo=github-actions&label=Link%20Validator" alt="Status of the link validation workflow" />
+  <img src="https://img.shields.io/github/actions/workflow/status/midu16/midu16/repo-analysis.yml?style=for-the-badge&logo=github-actions&label=Repo%20Analysis" alt="Status of the repository metrics analysis workflow" />
 
   <br/>
 

@@ -1,0 +1,7 @@
+# Pinned flake8 configuration used by Super-Linter (FLAKE8_CONFIG_FILE).
+# Mirrors the upstream Super-Linter defaults:
+# - 120-char lines keep the analyzer's data pipelines readable
+# - E203 (whitespace before ':') is incompatible with black's slicing style
+[flake8]
+max-line-length = 120
+extend-ignore = E203

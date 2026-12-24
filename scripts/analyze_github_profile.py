@@ -63,6 +63,8 @@ def estimate_gitscore_repo_quality(repos: list[dict[str, Any]]) -> dict[str, Any
 
     total_stars = sum(int(r.get("stargazers_count") or 0) for r in repos)
     total_forks_received = sum(int(r.get("forks_count") or 0) for r in originals)
+    total_size_kb = sum(int(r.get("size") or 0) for r in repos)
+    languages = {r.get("language") for r in repos if r.get("language")}
 
     metadata_gaps: list[dict[str, str]] = []
     quality_points = 0.0
@@ -123,6 +125,12 @@ def estimate_gitscore_repo_quality(repos: list[dict[str, Any]]) -> dict[str, Any
         if repo.get("pushed_at") and parse_iso8601(repo["pushed_at"]) >= six_months_ago
     )
 
+    active_repos = sum(
+        1
+        for repo in originals + forks
+        if repo.get("pushed_at") and parse_iso8601(repo["pushed_at"]) >= six_months_ago
+    )
+
     top_originals = sorted(
         originals,
         key=lambda repo: (
@@ -140,8 +148,11 @@ def estimate_gitscore_repo_quality(repos: list[dict[str, Any]]) -> dict[str, Any
         "fork_repos": len(forks),
         "archived_repos": len(archived),
         "active_original_repos_6mo": active_originals,
+        "active_repos_6mo": active_repos,
         "total_stars": total_stars,
         "total_forks_received": total_forks_received,
+        "languages_count": len(languages),
+        "total_size_kb": total_size_kb,
         "originals_without_license": sum(1 for r in originals if not r.get("license")),
         "originals_without_topics": sum(
             1 for r in originals if not (r.get("topics") or [])

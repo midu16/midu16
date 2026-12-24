@@ -38,8 +38,7 @@ apply_repo() {
   if [[ -n "${topics_csv}" ]]; then
     topics_json="$(jq -cn --arg csv "${topics_csv}" '$csv | split(",")')"
     gh api -X PUT "repos/${OWNER}/${repo}/topics" \
-      --input - <<< "{\"names\": ${topics_json}}" \
-      -H "Accept: application/vnd.github.mercy-preview+json"
+      --input - <<< "{\"names\": ${topics_json}}"
   fi
 }
 

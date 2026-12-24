@@ -15,45 +15,53 @@ on:
     - cron: '0 0 * * 0'
   workflow_dispatch:
 
+concurrency:
+  group: validate-links-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-links:
     name: Validate HTTPS Endpoints
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 10
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Extract and validate URLs
         run: |
           #!/bin/bash
           set -e
-          
+
           echo "🔍 Extracting HTTPS URLs from README.md..."
-          
+
           # Extract all HTTPS URLs from README.md
           # Matches URLs in src="...", href="...", and markdown links [text](url)
           urls=$(grep -oP 'https://[^"'\''<>\s\)]+' README.md | sort -u)
-          
+
           if [ -z "$urls" ]; then
             echo "⚠️ No HTTPS URLs found in README.md"
             exit 0
           fi
-          
+
           echo "📋 Found $(echo "$urls" | wc -l) unique URLs to validate"
           echo ""
-          
+
           failed=0
           succeeded=0
           skipped=0
           failed_urls=""
-          
+
           # URLs to skip (known to require special handling)
           skip_patterns=(
             "mailto:"
             "linkedin.com"  # LinkedIn blocks automated requests
           )
-          
+
           for url in $urls; do
             # Check if URL should be skipped
             skip=false
@@ -65,19 +73,23 @@ jobs:
                 break
               fi
             done
-            
+
             if [ "$skip" = true ]; then
               continue
             fi
-            
+
             # Make HTTP request with timeout and follow redirects
             # Use -f to fail on HTTP errors (4xx, 5xx)
             # Use -s for silent mode, -o /dev/null to discard output
             # Use -w to get HTTP status code
             http_code=$(curl -s -o /dev/null -w "%{http_code}" -L --retry 2 --max-time 30 \
               -H "User-Agent: Mozilla/5.0 (compatible; GitHubActions/1.0; +https://github.com)" \
-              "$url" 2>/dev/null || echo "000")
-            
+              "$url" 2>/dev/null) || http_code=000
+
+            if [[ ! "$http_code" =~ ^[0-9]+$ ]]; then
+              http_code=000
+            fi
+
             if [ "$http_code" -ge 200 ] && [ "$http_code" -lt 400 ]; then
               echo "✅ OK ($http_code): $url"
               succeeded=$((succeeded+1))
@@ -91,7 +103,7 @@ jobs:
               failed=$((failed+1))
             fi
           done
-          
+
           echo ""
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
           echo "📊 Validation Summary"
@@ -100,7 +112,7 @@ jobs:
           echo "❌ Failed: $failed"
           echo "⏭️  Skipped: $skipped"
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-          
+
           if [ $failed -gt 0 ]; then
             echo ""
             echo "🚨 Failed URLs:"
@@ -109,7 +121,6 @@ jobs:
             echo "❌ Workflow failed due to broken links!"
             exit 1
           fi
-          
+
           echo ""
           echo "🎉 All links validated successfully!"
-

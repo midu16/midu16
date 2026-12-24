@@ -120,8 +120,7 @@ def estimate_gitscore_repo_quality(repos: list[dict[str, Any]]) -> dict[str, Any
     active_originals = sum(
         1
         for repo in originals
-        if repo.get("pushed_at")
-        and parse_iso8601(repo["pushed_at"]) >= six_months_ago
+        if repo.get("pushed_at") and parse_iso8601(repo["pushed_at"]) >= six_months_ago
     )
 
     top_originals = sorted(
@@ -144,7 +143,9 @@ def estimate_gitscore_repo_quality(repos: list[dict[str, Any]]) -> dict[str, Any
         "total_stars": total_stars,
         "total_forks_received": total_forks_received,
         "originals_without_license": sum(1 for r in originals if not r.get("license")),
-        "originals_without_topics": sum(1 for r in originals if not (r.get("topics") or [])),
+        "originals_without_topics": sum(
+            1 for r in originals if not (r.get("topics") or [])
+        ),
         "originals_without_description": sum(
             1 for r in originals if not r.get("description")
         ),
@@ -177,7 +178,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## GitScore estimate",
         "",
-        f"- **Repository quality (estimated):** {report['estimated_gitscore_repo_quality']}/{report['estimated_gitscore_max']}",
+        f"- **Repository quality (estimated):** "
+        f"{report['estimated_gitscore_repo_quality']}/{report['estimated_gitscore_max']}",
         f"- **Public repositories:** {report['total_repos']} "
         f"({report['original_repos']} original, {report['fork_repos']} forks, "
         f"{report['archived_repos']} archived)",

@@ -1,6 +1,6 @@
 # Repository quality report
 
-Generated for `midu16` on 2026-12-24.
+Generated for `midu16` on 2026-12-25.
 
 ## GitScore estimate
 
@@ -12,7 +12,7 @@ Generated for `midu16` on 2026-12-24.
 
 ## Metadata gaps on original repos
 
-- Missing license: 58
+- Missing license: 57
 - Missing topics: 94
 - Missing description: 32
 
@@ -49,7 +49,6 @@ Generated for `midu16` on 2026-12-24.
 | icinga2-docker | description, license, topics |
 | api | description, license, topics |
 | RaspberryPiv3 | description, license, topics |
-| midu16.github.io | description, license |
 | sno.frntdeu1.pop.starlinkisp.net | license, topics |
 | spoke.frntdeu1.pop.starlinkisp.net | license, topics |
 | PCTR-107793 | license, topics |
@@ -60,6 +59,7 @@ Generated for `midu16` on 2026-12-24.
 | telco-upf-gen | license, topics |
 | opm-troubleshooting | description, topics |
 | gomaxprocs-replicator | license, topics |
+| rds_pod_spec | license, topics |
 
 ## Recommended actions
 

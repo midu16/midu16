@@ -1,6 +1,6 @@
 # Repository quality report
 
-Generated for `midu16` on 2026-12-29.
+Generated for `midu16` on 2026-12-30.
 
 ## GitScore estimate
 
@@ -49,9 +49,9 @@ Generated for `midu16` on 2026-12-29.
 | icinga2-docker | description, license, topics |
 | api | description, license, topics |
 | RaspberryPiv3 | description, license, topics |
+| PCTR-107793 | license, topics |
 | sno.frntdeu1.pop.starlinkisp.net | license, topics |
 | spoke.frntdeu1.pop.starlinkisp.net | license, topics |
-| PCTR-107793 | license, topics |
 | ollama-chain | description, topics |
 | network-datapath-toolkit | license, topics |
 | prometheus-tsdb-gather | license, topics |
